@@ -3,7 +3,7 @@
 1. Nadat ik de `fetch()` had geschreven wilde ik al snel refactoren omdat qua scaleability (meer api calls toevoegen) niet voldeed. Ook lukte het niet om vanaf het punt waar `const x = new Request` de `fetch()` aanroept, de data mee te geven. Zie hieronder geillustreerd:
 
 
-`
+```
 class Request {
   constructor(endPoint, Key, query) {
     this.query = query;
@@ -40,11 +40,12 @@ class Request {
         });
     }
   }
-}`
+}
+```
 
 ### Is geworden:
 
-`
+```
 const onfullfilled = function (err, data, query) {
   if (err) {
     console.error(err);
@@ -77,4 +78,5 @@ class Request {
         onfullfilled(err);
       });
   }
-}`
+}
+```
